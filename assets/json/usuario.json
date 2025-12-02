@@ -1,0 +1,18 @@
+[
+  {
+    "id_usuario": 1,
+    "username": "NeonPlayer_88",
+    "email": "neonplayer@email.com",
+    "password_hash": "hash_neonplayer_88",
+    "nombre_completo": "Alex Martínez",
+    "fecha_registro": "2024-01-15 18:32:00"
+  },
+  {
+    "id_usuario": 2,
+    "username": "RetroQueen",
+    "email": "retro.queen@email.com",
+    "password_hash": "hash_retroqueen",
+    "nombre_completo": "Lucía Gómez",
+    "fecha_registro": "2024-02-03 10:12:00"
+  }
+]

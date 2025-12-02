@@ -1,0 +1,1474 @@
+/* ------------------------------ */
+/* 1. RESET BÁSICO (MOBILE FIRST) */
+/* ------------------------------ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px; /* Tamaño estándar para móviles */
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif; /* Tipografía base */
+  background-color: #0A0A1A; /* Negro principal */
+  color: #FFFFFF; /* Texto principal */
+  line-height: 1.5;
+}
+/* Variables de color */
+:root {
+  --cian: #00FFFF;
+  --rosa: #FF007F;
+  --violeta: #2E0249;
+  --negro: #0A0A1A;
+  --blanco: #FFFFFF;
+
+  --texto-suave: rgba(255, 255, 255, 0.7);
+  --texto-apagado: rgba(255, 255, 255, 0.5);
+
+  --glow-cian: 0 0 16px rgba(0, 255, 255, 0.5);
+  --glow-rosa: 0 0 16px rgba(255, 0, 127, 0.5);
+}
+
+/* Jerarquía de tipografías */
+h1 {
+  font-size: 2rem;  /* 32px */
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.125rem; /* 18px */
+}
+
+p {
+  font-size: 1rem; /* 16px */
+}
+
+/* Espaciado Global*/
+section {
+  padding: 24px 16px; /* Arriba/abajo: 24px, lados: 16px */
+}
+
+.button {
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-align: center;
+  display: inline-block;
+  font-weight: 600;
+}
+
+/* ------------------------------ */
+/* 5. LAYOUT GLOBAL              */
+/* ------------------------------ */
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  background-color: var(--negro);
+  color: var(--blanco);
+  line-height: 1.5;
+}
+
+main {
+  padding-bottom: 32px; /* un poco de espacio antes del footer */
+}
+
+/* Limita el ancho máximo para que en pantallas grandes no se vea demasiado ancho */
+.site-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ------------------------------ */
+/* 6. HEADER (Mobile First)       */
+/* ------------------------------ */
+
+.site-header {
+  background-color: var(--negro);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;   /* se queda pegado arriba al hacer scroll */
+  top: 0;
+  z-index: 20;
+}
+
+/* Barra principal del header */
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  gap: 12px;
+}
+
+/* Botón hamburguesa */
+.site-header__menu-button {
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Logo */
+.site-header__logo {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--blanco);
+}
+
+/* Grupo de iconos (buscar, carrito, usuario) */
+.site-header__icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Estilo genérico para cada botón de icono */
+.site-header__icon-button {
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 1.25rem;
+  cursor: pointer;
+  position: relative; /* para el contador del carrito */
+}
+
+/* Contador del carrito */
+.cart-counter {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background-color: var(--rosa);
+  color: var(--blanco);
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Navegación principal: en mobile la ocultamos */
+.site-nav {
+  display: none;        /* Mobile First = oculto en celular */
+}
+
+/* Cuando está abierto */
+.site-nav.site-nav--open {
+  display: block;
+}
+
+
+
+
+/* Más adelante, con un @media (min-width: 992px) la mostraremos en desktop */
+
+
+/* ------------------------------ */
+/* BOTONES BASE                   */
+/* ------------------------------ */
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Botón principal (cian neón) */
+.button--primary {
+  background: var(--cian);
+  color: #000000;
+  box-shadow: var(--glow-cian);
+}
+
+/* Botón secundario (lo usaremos en cards, etc.) */
+.button--secondary {
+  background: var(--rosa);
+  color: var(--blanco);
+  box-shadow: var(--glow-rosa);
+}
+
+/* ------------------------------ */
+/* HERO (Mobile First)            */
+/* ------------------------------ */
+
+.hero {
+  padding: 32px 16px;              /* espacio alrededor del hero */
+  display: flex;
+  justify-content: center;
+}
+
+.hero__content {
+  width: 100%;
+  max-width: 480px;                /* que no se haga exageradamente ancho */
+  background: linear-gradient(
+    135deg,
+    #2E0249,
+    #120024
+  );
+  border-radius: 18px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Título retro principal */
+.hero__title {
+  font-family: 'Press Start 2P', system-ui, monospace;
+  font-size: 1.35rem;              /* tamaño cómodo en móvil */
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+/* Texto debajo del título */
+.hero__subtitle {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  margin-bottom: 24px;
+}
+
+/* Botón del hero ocupa casi todo el ancho en móvil */
+.hero .button--primary {
+  width: 100%;
+}
+
+/* ------------------------------ */
+/* ENLACES GENERALES              */
+/* ------------------------------ */
+
+a {
+  color: var(--cian);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------ */
+/* SECCIONES: TITULOS             */
+/* ------------------------------ */
+
+.section-header {
+  margin-bottom: 16px;
+}
+
+/* .section-header__title {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+} */
+
+.section-header__title {
+  font-family: 'Press Start 2P', system-ui, monospace;
+  font-size: 1.1rem;
+  text-align: center;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+/* ------------------------------ */
+/* SHOP BY CATEGORY (Mobile First)*/
+/* ------------------------------ */
+
+.categories {
+  padding: 24px 16px;
+}
+
+.categories__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cada card de categoría */
+.category-card {
+  background: var(--violeta);
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* El link ocupa toda la card */
+.category-card__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--blanco);
+}
+
+/* Contenedor del icono/imagen de la categoría */
+.category-card__image-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 30% 20%, var(--cian), #120024);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+/* El emoji que pusimos como placeholder */
+.category-card__image-placeholder {
+  display: block;
+}
+
+/* Texto de la categoría */
+.category-card__title {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+
+/* ------------------------------ */
+/* FEATURED PRODUCTS (Mobile)     */
+/* ------------------------------ */
+
+.featured {
+  padding: 24px 16px 32px;
+}
+
+.featured__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Card de producto */
+.product-card {
+  background: var(--violeta);
+  border-radius: 18px;
+  overflow: hidden; /* para que la imagen respete el borde */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* Imagen (placeholder por ahora) */
+.product-card__image-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* mantiene proporción */
+  background: radial-gradient(circle at 20% 20%, var(--cian), #120024);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+/* Contenido de texto */
+.product-card__body {
+  padding: 16px 16px 18px;
+}
+
+/* Tipo de producto (Handheld, Console...) */
+.product-card__category {
+  font-size: 0.8rem;
+  color: var(--texto-apagado);
+}
+
+/* Nombre del producto */
+.product-card__title {
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Precio */
+.product-card__price {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cian);
+}
+
+/* Botón dentro de la card */
+.product-card__button {
+  margin-top: 14px;
+  width: 100%;
+}
+
+/* Contenedor de la imagen del producto */
+.product-card__image-wrapper {
+  width: 100%;
+  height: 200px;        /* Ajustable dependiendo del diseño */
+  background: linear-gradient(135deg, #37C8F2, #1A1A40);
+  border-radius: 16px;
+  overflow: hidden;     /* Recorta la imagen */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagen dentro del wrapper */
+.product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;    /* La magia: recorta y ajusta */
+  display: block;
+}
+
+
+/* Contenedor principal de la imagen en producto.html */
+.product-main-image {
+  width: 100%;
+  margin: 0 0 1.5rem 0;
+}
+
+/* Imagen dentro del detalle de producto */
+.product-main-image__img {
+  width: 100%;
+  max-width: 100%;
+  height: 260px;            /* se puede subir/bajar este valor */
+  object-fit: cover;        /* recorta manteniendo proporción */
+  border-radius: 24px;      /* para que coincida con tu diseño */
+  display: block;
+}
+
+
+
+/* ------------------------------ */
+/* FOOTER                         */
+/* ------------------------------ */
+
+.site-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  color: var(--texto-apagado);
+}
+
+.site-footer__copy {
+  margin-bottom: 8px;
+}
+
+.site-footer__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.site-footer__list a {
+  font-size: 0.85rem;
+  color: var(--cian);
+}
+
+/*Un poco más de respiro entre secciones*/
+.categories, .featured {
+  padding-top: 32px;
+}
+
+/* --------------------------------------------------------------------------- */
+/* CATALOGO                                                                    */
+/* --------------------------------------------------------------------------- */
+
+/* ------------------------------ */
+/* CATÁLOGO: CABECERA             */
+/* ------------------------------ */
+
+.catalog-header {
+  padding: 24px 16px 8px;
+}
+
+.catalog-header__content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.catalog-header__title {
+  font-family: 'Press Start 2P', system-ui, monospace;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.catalog-header__subtitle {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  margin-bottom: 16px;
+}
+
+/* Chips (NES, Sega, etc.) */
+.catalog-header__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(46, 2, 73, 0.9);
+  color: var(--blanco);
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.chip:hover {
+  border-color: var(--cian);
+}
+
+/* Chip activo (luego lo podrás manejar con JS) */
+.chip--active {
+  background: var(--cian);
+  color: #000;
+  box-shadow: var(--glow-cian);
+}
+
+
+/* ------------------------------ */
+/* CATÁLOGO: FILTROS (MOBILE)     */
+/* ------------------------------ */
+
+.catalog-filters {
+  padding: 0 16px 16px;
+}
+
+.catalog-filters__toggle {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(46, 2, 73, 0.9);
+  color: var(--blanco);
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+/* Panel de filtros */
+.catalog-filters__panel {
+  background: var(--violeta);
+  border-radius: 18px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* Grupos de filtros */
+.filter-group {
+  border: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.filter-group__title {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* Checkboxes y labels */
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.filter-option input[type="checkbox"] {
+  accent-color: var(--cian);
+}
+
+/* Rango de año */
+.filter-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-range__label {
+  font-size: 0.8rem;
+  color: var(--texto-apagado);
+}
+
+.filter-range input[type="range"] {
+  flex: 1;
+}
+
+/* Botones de acciones de filtros */
+.filter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+
+/* ------------------------------ */
+/* CATÁLOGO: RESULTADOS (MOBILE)  */
+/* ------------------------------ */
+
+.catalog-results {
+  padding: 16px 16px 32px;
+}
+
+.catalog-results__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.catalog-results__info {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* Buscador dentro del catálogo */
+.catalog-search__input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(10, 10, 26, 0.9);
+  color: var(--blanco);
+  font-size: 0.9rem;
+}
+
+.catalog-search__input::placeholder {
+  color: var(--texto-apagado);
+}
+
+/* GRID de productos en catálogo (mobile = 1 columna) */
+.catalog-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ------------------------------ */
+/* CATÁLOGO: PAGINACIÓN           */
+/* ------------------------------ */
+
+.catalog-pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination__button {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--blanco);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pagination__button--active {
+  background: var(--cian);
+  color: #000;
+  box-shadow: var(--glow-cian);
+  border-color: transparent;
+}
+
+.pagination__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pagination__dots {
+  font-size: 0.9rem;
+  color: var(--texto-apagado);
+}
+
+/* --------------------------------------------------------------------------- */
+/* PRODUCTO                                                                    */
+/* --------------------------------------------------------------------------- */
+/* ------------------------------ */
+/* PRODUCTO: PÁGINA GENERAL       */
+/* ------------------------------ */
+
+.product-page {
+  padding: 16px 16px 32px;
+}
+
+/* Breadcrumb / ruta */
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--texto-apagado);
+  margin-bottom: 16px;
+}
+
+.breadcrumb__link {
+  color: var(--cian);
+}
+
+.breadcrumb__separator {
+  margin: 0 4px;
+}
+
+.breadcrumb__current {
+  color: var(--blanco);
+}
+/* ------------------------------ */
+/* PRODUCTO: CONTENEDOR PRINCIPAL */
+/* ------------------------------ */
+
+.product-detail {
+  display: flex;
+  flex-direction: column;    /* Mobile = una sola columna */
+  gap: 20px;
+}
+/* ------------------------------ */
+/* PRODUCTO: MEDIA (IMÁGENES)     */
+/* ------------------------------ */
+
+.product-detail__media {
+  background: var(--violeta);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* Imagen principal */
+.product-main-image__placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, var(--cian), #120024);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+/* Contenedor de miniaturas debajo de la imagen principal */
+.product-thumbs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Botón de cada miniatura */
+.product-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  padding: 0;
+  border: none;
+  background: #2e0249; /* violeta oscuro de tu paleta */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Estado activo (miniatura seleccionada) */
+.product-thumb--active {
+  box-shadow: 0 0 0 2px #00ffff; /* cian neón */
+}
+
+/* Imagen dentro de la miniatura */
+.product-thumb__img {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+
+
+/* ------------------------------ */
+/* PRODUCTO: INFO                 */
+/* ------------------------------ */
+
+.product-detail__info {
+  background: var(--violeta);
+  border-radius: 18px;
+  padding: 18px 16px 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* Encabezado: categoría, título, precio */
+.product-detail__category {
+  font-size: 0.85rem;
+  color: var(--texto-apagado);
+  margin-bottom: 4px;
+}
+
+.product-detail__title {
+  font-family: 'Press Start 2P', system-ui, monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.product-detail__price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cian);
+}
+
+/* Botón principal */
+.product-detail__cta {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.product-detail__button {
+  width: 100%;
+  flex: 1 1 220px;
+}
+
+.product-detail__fav {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.product-detail__fav:hover {
+  transform: translateY(-1px);
+  border-color: var(--cian);
+  color: var(--blanco);
+}
+
+.product-detail__fav.is-favorite {
+  color: #ff2fb0;
+  border-color: #ff2fb0;
+  box-shadow: var(--glow-rosa);
+}
+/* Bloques internos: Descripción, Condición, Qué incluye */
+.product-detail__section {
+  margin-top: 16px;
+}
+
+.product-detail__section-title {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.product-detail__text {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* Lista "Qué incluye" */
+.product-detail__list {
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.product-detail__list li + li {
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------- */
+/* CARRITO DE COMPRA                                                           */
+/* --------------------------------------------------------------------------- */
+/* ------------------------------ */
+/* CARRITO: PÁGINA GENERAL        */
+/* ------------------------------ */
+
+.cart-page {
+  /* padding: 16px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; */
+    padding: 1.2rem;
+
+}
+
+.cart-main {
+  flex: 1;
+}
+
+/* Header */
+.cart-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.cart-header p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.cart-header__title {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: 1.1rem;
+}
+
+.cart-header__subtitle {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+/* LISTA DE ITEMS */
+.cart-items {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cart-item {
+    /*display: flex;*/ 
+    gap: 1rem;
+    padding: 1rem;
+    background: #2d005c;
+    border-radius: 1rem;
+}
+
+/* Imagen */
+.cart-item__image-wrapper {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+}
+
+.cart-item__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.7rem;
+}
+
+/* Info */
+.cart-item__info {
+    flex-grow: 1;
+}
+
+.cart-item__title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.cart-item__meta {
+    opacity: 0.7;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.cart-item__price-unit,
+.cart-item__quantity,
+.cart-item__line-total {
+    font-size: 0.85rem;
+}
+
+/* RESUMEN */
+.cart-summary {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    background: #220044;
+    border-radius: 1rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.summary-row.total {
+    font-size: 1rem;
+    margin-top: 0.8rem;
+}
+
+/* Cupón */
+.coupon-box label {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.coupon-row {
+    margin-top: 0.3rem;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.coupon-row input {
+    flex: 1;
+    padding: 0.6rem;
+    border-radius: 0.6rem;
+    border: none;
+}
+
+.coupon-row button {
+    padding: 0.6rem 1rem;
+    border-radius: 0.6rem;
+    border: none;
+    background: #ff008c;
+    color: white;
+    font-weight: bold;
+}
+
+/* Botones */
+.checkout-btn {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.9rem;
+    background: #00eaff;
+    border-radius: 0.8rem;
+    border: none;
+    font-weight: bold;
+}
+
+.continue-btn {
+    margin-top: 1rem;
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+    border: 1px solid #00eaff;
+    color: #00eaff;
+}
+/* ------------------------------ */
+/* CARRITO: RESUMEN               */
+/* ------------------------------ */
+
+.cart-summary {
+  background: var(--violeta);
+  border-radius: 18px;
+  padding: 16px 16px 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+.cart-summary__title {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+/* Totales */
+.cart-summary__totals {
+  margin: 0 0 12px;
+}
+
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.cart-summary__row--strong {
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Código de descuento */
+.cart-summary__coupon {
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.cart-summary__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--texto-apagado);
+  margin-bottom: 4px;
+}
+
+.cart-summary__coupon-row {
+  display: flex;
+  gap: 8px;
+}
+
+.cart-summary__input {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(10, 10, 26, 0.9);
+  color: var(--blanco);
+  font-size: 0.85rem;
+}
+
+/* Acciones */
+.cart-summary__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cart-summary__checkout {
+  width: 100%;
+}
+
+.cart-summary__continue {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--blanco);
+}
+
+
+/* =========================
+   CONTROLES DEL CARRITO (MÓVIL) — COMPATIBLE
+   ========================== */
+
+/* Contenedor del footer del item: cantidad + subtotal + borrar */
+.cart-item__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Grupo de cantidad (pill) */
+.cart-item__qty,
+.cart-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #2b1045;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Botones +/- */
+.cart-item__qty-btn,
+.cart-qty__btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+
+  background: #ff2fb0;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 47, 176, 0.4);
+
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+
+/* Botón "-" con estilo más discreto */
+.cart-item__qty-btn--minus,
+.cart-qty__btn--minus {
+  background: #1b1633;
+  box-shadow: none;
+}
+
+/* Número de cantidad */
+.cart-item__qty-value,
+.cart-qty__value {
+  min-width: 1.4rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #ffffff;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+/* Subtotal alineado a la derecha en el footer */
+.cart-item__line-total {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Botón de eliminar (🗑) */
+.cart-item__remove {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  background: #221035;
+  color: #ffffff;
+  cursor: pointer;
+
+  font-size: 1rem;
+  line-height: 1;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.cart-item__remove:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(255, 47, 176, 0.5);
+  background: #2f154a;
+}
+
+
+
+
+
+/* --------------------------------------------------------------------------- */
+/* PERFIL                                                                      */
+/* --------------------------------------------------------------------------- */
+
+/* Layout general */
+.profile-page {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tarjeta del usuario */
+.profile-card {
+  background: var(--violeta);
+  border-radius: 20px;
+  padding: 20px 16px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.profile-card__avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, var(--cian), #120024);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.2rem;
+  margin: 0 auto 12px;
+}
+
+.profile-card__name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+}
+
+.profile-card__email {
+  color: var(--texto-apagado);
+  font-size: 0.9rem;
+}
+
+.profile-card__since {
+  font-size: 0.75rem;
+  color: var(--texto-apagado);
+  margin-bottom: 14px;
+}
+
+.profile-card__logout {
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* Tabs */
+.profile-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.profile-tab {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(46, 2, 73, 0.8);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--blanco);
+  font-size: 0.85rem;
+}
+
+.profile-tab--active {
+  border-color: var(--cian);
+  box-shadow: var(--glow-cian);
+}
+
+/* Lista de pedidos */
+.profile-orders {
+  margin-top: 8px;
+}
+
+.profile-section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.order-card {
+  background: var(--violeta);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.order-card__icon {
+  font-size: 1.6rem;
+}
+
+.order-card__id {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.order-card__meta {
+  font-size: 0.8rem;
+  color: var(--texto-apagado);
+}
+
+.order-card__details {
+  margin-left: auto;
+  background: var(--cian);
+  border-radius: 10px;
+  padding: 6px 10px;
+  border: none;
+  font-size: 0.75rem;
+  cursor: pointer;
+  box-shadow: var(--glow-cian);
+}
+
+
+/*ESTILO BASICO DEL CORAZON*/
+.product-card__top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-card__fav {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.4);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.product-card__fav.is-favorite {
+  color: #ff2fb0; /* rosa neón */
+  transform: scale(1.1);
+}
+
+
+.favorite-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: #26004a;
+  border-radius: 14px;
+}
+
+.favorite-card__title {
+  font-weight: 600;
+}
+
+.favorite-card__meta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.favorite-card__price {
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.favorite-card__link {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #00eaff;
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===================================================================== */
+/*  RESPONSIVE DESKTOP (NO ROMPER MÓVIL)                                 */
+/* ===================================================================== */
+
+@media (min-width: 768px) {
+  /* Listas de productos: 3 columnas en desktop */
+  .featured__list,
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* La card debe crecer según su contenido, nada de altura fija */
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* Las imágenes mantienen una altura razonable */
+  .product-card__image-wrapper,
+  .product-card__image-placeholder,
+  .product-card__image {
+    width: 100%;
+    height: 230px;      /* ajusta si la quieres más alta/baja */
+    object-fit: cover;
+  }
+
+  /* Aseguramos que el cuerpo de la card NO esté oculto */
+  .product-card__body {
+    display: block;
+  }
+}
+
+
+
+
+
+
+
+

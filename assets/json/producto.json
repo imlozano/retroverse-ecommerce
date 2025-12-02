@@ -1,0 +1,70 @@
+[
+  {
+    "id_producto": 1,
+    "titulo": "Super Nintendo Entertainment System",
+    "descripcion": "Consola Super Nintendo original, versión NTSC, incluye un control y cables.",
+    "precio": 149.99,
+    "estado_producto": "Bueno",
+    "stock": 3,
+    "plataforma": "Super Nintendo",
+    "anio_lanzamiento": 1990,
+    "imagen_principal": "nintendo-old.png",
+    "categoria_id": 1,
+    "incluye": [
+    "Consola Super Nintendo original",
+    "Control original",
+    "Cable de alimentación",
+    "Cable de video"
+    ],
+    "galeria": [
+      "nintendo-old.png",
+      "nintendo-old-2.png",
+      "nintendo-old-3.png"
+    ]
+  },
+  {
+    "id_producto": 2,
+    "titulo": "The Legend of Zelda: Ocarina of Time",
+    "descripcion": "Cartucho original para Nintendo 64 en buen estado, incluye caja.",
+    "precio": 79.99,
+    "estado_producto": "Muy bueno",
+    "stock": 5,
+    "plataforma": "Nintendo 64",
+    "anio_lanzamiento": 1998,
+    "imagen_principal": "cartucho-zelda.png",
+    "categoria_id": 2,
+    "incluye": [
+      "Cartucho original Nintendo 64",
+      "Caja original",
+      "Manual (puede presentar desgaste leve)"
+    ],
+    "galeria": [
+      "cartucho-zelda.png",
+      "cartucho-zelda-2.png",
+      "cartucho-zelda-3.png"
+    ]
+  },
+  {
+    "id_producto": 3,
+    "titulo": "Control Arcade Pro",
+    "descripcion": "Control estilo arcade compatible con varias consolas retro.",
+    "precio": 89.99,
+    "estado_producto": "Nuevo",
+    "stock": 10,
+    "plataforma": "Multiplataforma",
+    "anio_lanzamiento": 2023,
+    "imagen_principal": "control-gamer.png",
+    "categoria_id": 3, 
+    "incluye": [
+      "Control Arcade Pro",
+      "Cable USB",
+      "Adaptador para consolas retro",
+      "Guía rápida de uso"
+    ],
+    "galeria": [
+      "control-gamer.png",
+      "control-gamer-2.png",
+      "control-gamer-3.png"
+    ]
+  }
+]

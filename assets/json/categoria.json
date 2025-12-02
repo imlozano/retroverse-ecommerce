@@ -1,0 +1,17 @@
+[
+  {
+    "id_categoria": 1,
+    "nombre": "Consolas",
+    "descripcion": "Consolas de sobremesa y portátiles vintage."
+  },
+  {
+    "id_categoria": 2,
+    "nombre": "Videojuegos",
+    "descripcion": "Cartuchos, discos y juegos clásicos de diferentes consolas."
+  },
+  {
+    "id_categoria": 3,
+    "nombre": "Accesorios",
+    "descripcion": "Mandos, cables, adaptadores y otros accesorios retro."
+  }
+]

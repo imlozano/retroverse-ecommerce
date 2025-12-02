@@ -1,0 +1,18 @@
+[
+  {
+    "id_pedido": 1,
+    "usuario_id": 1,
+    "fecha_pedido": "2024-03-10 21:15:00",
+    "estado": "Pagado",
+    "total": 229.98,
+    "direccion_envio": "Calle 123 #45-67, Ciudad Retro"
+  },
+  {
+    "id_pedido": 2,
+    "usuario_id": 2,
+    "fecha_pedido": "2024-03-12 16:40:00",
+    "estado": "Pendiente",
+    "total": 89.99,
+    "direccion_envio": "Avenida Gamer 99, Piso 3"
+  }
+]

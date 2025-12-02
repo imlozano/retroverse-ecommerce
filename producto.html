@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetroVerse | Detalle de producto</title>
+
+  <!-- Fuentes (igual que en las otras páginas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+
+<body>
+  <!-- HEADER GLOBAL -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button class="site-header__menu-button" aria-label="Abrir menú de navegación">
+        ☰
+      </button>
+
+      <a href="index.html" class="site-header__logo">
+        RetroVerse
+      </a>
+
+      <div class="site-header__icons">
+        
+        <a href="catalogo.html" class="site-header__icon-button" aria-label="Ver catalogo">
+          🔍
+        </a>
+
+        <a href="carrito.html" class="site-header__icon-button" aria-label="Ver carrito">
+          🛒
+          <span class="cart-counter" id="cart-counter">0</span>
+        </a>
+
+        <a href="perfil.html" class="site-header__icon-button" aria-label="Perfil de usuario">
+          👤
+        </a>
+      </div>
+    </div>
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      <ul class="site-nav__list">
+        <li><a href="catalogo.html">Consolas</a></li>
+        <li><a href="catalogo.html">Videojuegos</a></li>
+        <li><a href="catalogo.html">Accesorios</a></li>
+        <li><a href="catalogo.html">Ofertas</a></li>
+        <li><a href="perfil.html">Cuenta</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="product-page">
+    <!-- Breadcrumb / ruta -->
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="index.html" class="breadcrumb__link">Home</a>
+      <span class="breadcrumb__separator">/</span>
+      <a href="catalogo.html" class="breadcrumb__link" id="breadcrumb-category">Consolas</a>
+      <span class="breadcrumb__separator">/</span>
+      <span class="breadcrumb__current" id="breadcrumb-current">Nintendo 64</span>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL DEL PRODUCTO -->
+    <section class="product-detail">
+      <!-- Zona de imágenes -->
+      <div class="product-detail__media">
+        <!-- Imagen principal -->
+        <figure class="product-main-image">
+          <!-- Aquí ya usamos <img>, luego JS cambiará el src y alt -->
+          <img id="product-main-image" src="" alt="Producto RetroVerse" class="product-main-image__img" />
+        </figure>
+
+        <!-- Miniaturas (por ahora estático, luego si quieres lo hacemos dinámico) -->
+        <div class="product-thumbs" id="product-thumbs">
+          <!-- <button class="product-thumb product-thumb--active" type="button">
+          <span class="product-thumb__placeholder">📦</span>
+        </button>
+        <button class="product-thumb" type="button">
+          <span class="product-thumb__placeholder">🎮</span>
+        </button>
+        <button class="product-thumb" type="button">
+          <span class="product-thumb__placeholder">🕹️</span>
+        </button>
+        <button class="product-thumb" type="button">
+          <span class="product-thumb__placeholder">🔌</span>
+        </button> -->
+        </div>
+      </div>
+
+      <!-- Zona de información -->
+      <div class="product-detail__info">
+        <header class="product-detail__header">
+          <p class="product-detail__category" id="product-category">
+            Consola
+          </p>
+          <h1 class="product-detail__title" id="product-title">
+            Consola Nintendo 64 – Edición Jungle Green
+          </h1>
+          <p class="product-detail__price" id="product-price">
+            $249.99
+          </p>
+        </header>
+
+        <!-- CTA -->
+        <div class="product-detail__cta">
+          <button class="button button--primary product-detail__button" id="product-add-to-cart" data-product-id=""
+            type="button">
+            Agregar al carrito
+          </button>
+          <button class="product-detail__fav" id="product-favorite" data-fav-id="" type="button"
+            aria-label="Agregar a Mis Favoritos">
+            <span aria-hidden="true">♥</span>
+            <span class="product-detail__fav-text">Mis Favoritos</span>
+          </button>
+        </div>
+
+        <!-- Bloques de texto (Descripción, Condición, Qué incluye) -->
+        <section class="product-detail__section">
+          <h2 class="product-detail__section-title">Descripción</h2>
+          <p class="product-detail__text" id="product-description">
+            Revive la era dorada de los juegos 3D con esta Nintendo 64 Edición Jungle Green.
+            Ideal para coleccionistas y fans de Donkey Kong 64, mantiene el estilo original
+            con un toque neón perfecto para tu setup retro.
+          </p>
+        </section>
+
+        <section class="product-detail__section">
+          <h2 class="product-detail__section-title">Condición</h2>
+          <p class="product-detail__text" id="product-condition">
+            Consola en buen estado general, probada y funcional. Presenta ligeras marcas
+            de uso normales, sin afectar el rendimiento ni la experiencia de juego.
+          </p>
+        </section>
+
+        <section class="product-detail__section">
+          <h2 class="product-detail__section-title">Qué incluye</h2>
+          <ul class="product-detail__list" id="product-includes">
+            <li>Consola Nintendo 64 – Edición Jungle Green</li>
+            <li>Control original</li>
+            <li>Cable de alimentación</li>
+            <li>Cable de video</li>
+            <li>Jumper Pak instalado</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- FOOTER GLOBAL -->
+  <footer class="site-footer">
+    <p class="site-footer__copy">
+      © 2024 RetroVerse. All Rights Reserved.
+    </p>
+    <nav class="site-footer__nav" aria-label="Enlaces de pie de página">
+      <ul class="site-footer__list">
+        <li><a href="#">FAQ</a></li>
+        <li><a href="contacto.html">Contact</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <!-- Más adelante: JS para cargar el producto según el id de la URL -->
+  <!-- <script src="js/data/products.js"></script> -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/producto.js"></script>
+</body>
+
+</html>

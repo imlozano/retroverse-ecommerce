@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroVerse | Tienda Retro</title>
+    <link rel="stylesheet" href="assets/css/normalize.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <!--Boton menu estilo hamburguesa-->
+            <button class="site-header__menu-button" aria-label="Abrir menú de navegación">
+
+                <!--Icono de hamburguesa-->
+                ☰
+
+            </button>
+
+            <!--logo-->
+            <a href="index.html" class="site-header__logo">RetroVerse</a>
+
+            <!-- Grupo de iconos (buscar, carrito, usuario) -->
+            <div class="site-header__icons">
+
+                <a href="catalogo.html" class="site-header__icon-button" aria-label="Ver catalogo">
+                    🔍
+                </a>
+
+
+                <a href="carrito.html" class="site-header__icon-button" aria-label="Ver carrito">
+                🛒
+                <span class="cart-counter" id="cart-counter">0</span>
+                </a>
+
+                <a href="perfil.html" class="site-header__icon-button" aria-label="Perfil de usuario">
+                    👤
+                </a>
+            </div>
+        </div>
+
+        <!-- Menú de navegación (se verá más en desktop; en mobile puede ir oculto) -->
+        <nav class="site-nav" aria-label="Navegación principal">
+            <ul class="site-nav__list">
+                <li><a href="catalogo.html">Consoles</a></li>
+                <li><a href="catalogo.html">Games</a></li>
+                <li><a href="catalogo.html">Accessories</a></li>
+                <li><a href="catalogo.html">Offers</a></li>
+                <li><a href="perfil.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__content">
+                <h1 id="hero-title" class="hero__title">
+                    Rediscover the Classics.
+                </h1>
+                <p class="hero__subtitle">
+                    Explore a curated collection of vintage consoles, games and accessories
+                    that bring retro gaming back to life.
+                </p>
+                <a href="catalogo.html" class="button button--primary">
+                    Explore Collection
+                </a>
+            </div>
+        </section>
+
+        <!-- SHOP BY CATEGORY -->
+        <section class="categories" aria-labelledby="categories-title">
+            <div class="section-header">
+                <h2 id="categories-title" class="section-header__title">
+                    Shop by Category
+                </h2>
+            </div>
+
+            <div class="categories__list">
+                <!-- Card categoría: Consoles -->
+                <article class="category-card">
+                    <a href="catalogo.html?categoria=consoles" class="category-card__link">
+                        <div class="category-card__image-wrapper">
+                            <!-- Más adelante: imagen real -->
+                            <span class="category-card__image-placeholder">🎮</span>
+                        </div>
+                        <h3 class="category-card__title">Consoles</h3>
+                    </a>
+                </article>
+
+                <!-- Card categoría: Games -->
+                <article class="category-card">
+                    <a href="catalogo.html?categoria=games" class="category-card__link">
+                        <div class="category-card__image-wrapper">
+                            <span class="category-card__image-placeholder">💾</span>
+                        </div>
+                        <h3 class="category-card__title">Games</h3>
+                    </a>
+                </article>
+
+                <!-- Card categoría: Accessories -->
+                <article class="category-card">
+                    <a href="catalogo.html?categoria=accessories" class="category-card__link">
+                        <div class="category-card__image-wrapper">
+                            <span class="category-card__image-placeholder">🎧</span>
+                        </div>
+                        <h3 class="category-card__title">Accessories</h3>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="featured" aria-labelledby="featured-title">
+            <div class="section-header">
+                <h2 id="featured-title" class="section-header__title">
+                    Featured Products
+                </h2>
+            </div>
+
+            <!-- Contenedor donde JS pintará los productos destacados -->
+            <div class="featured__list" id="featured-products">
+                <!-- Ejemplo de estructura de una card de producto (luego JS generará varias) -->
+                <!-- <article class="product-card">
+                    <a href="producto.html?id=1" class="product-card__image-link">
+                        <div class="product-card__image-placeholder">🕹️</div>
+                    </a>
+
+                    <div class="product-card__body">
+                        <span class="product-card__category">Handheld</span>
+                        <h3 class="product-card__title">
+                            Game Boy Color (Limited Edition)
+                        </h3>
+                        <p class="product-card__price">$129.99</p>
+
+                        <button class="button button--secondary product-card__button" data-product-id="1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </article> -->
+
+                <!-- El resto de productos destacados los generaremos con JS,
+             o puedes duplicar esta estructura mientras practicas. -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER GLOBAL -->
+    <footer class="site-footer">
+        <p class="site-footer__copy">
+            © 2024 RetroVerse. All Rights Reserved.
+        </p>
+        <nav class="site-footer__nav" aria-label="Enlaces de pie de página">
+            <ul class="site-footer__list">
+                <li><a href="#">FAQ</a></li>
+                <li><a href="contacto.html">Contact</a></li>
+                <li><a href="#">Terms &amp; Conditions</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <!-- Más adelante: aquí enlazaremos los scripts JS -->
+    <!-- <script src="assets/js/core/state.js"></script> -->
+    <!-- <script src="assets/js/pages/home.js"></script> -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
